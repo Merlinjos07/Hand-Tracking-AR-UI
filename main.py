@@ -72,6 +72,20 @@ def draw_arc_segments(img, center):
 # Start webcam
 cap = cv2.VideoCapture(0)
 
+# Set webcam resolution
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+
+# Create a resizable fullscreen window
+WINDOW_NAME = 'Hand Tracking AR UI'
+
+cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
+
+cv2.setWindowProperty(
+    WINDOW_NAME,
+    cv2.WND_PROP_FULLSCREEN,
+    cv2.WINDOW_FULLSCREEN
+)
 while cap.isOpened():
     ret, frame = cap.read()
     if not ret:
@@ -129,10 +143,12 @@ while cap.isOpened():
                 # Fist: simple glowing circle
                 draw_glow_circle(frame, palm, 60, CYAN, 3, glow=20)
                 cv2.putText(frame, 'FIST', (palm[0]-30, palm[1]-70), cv2.FONT_HERSHEY_SIMPLEX, 1, ORANGE, 3)
+    cv2.imshow(WINDOW_NAME, frame)
+    key = cv2.waitKey(1) & 0xFF
 
-    cv2.imshow('Hand Tracking AR UI', frame)
-    if cv2.waitKey(1) & 0xFF == 27:
+    if key == 27 or key == ord('q'):
         break
+
 
 cap.release()
 cv2.destroyAllWindows()
